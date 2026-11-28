@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daily Goals</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <button id="menu-toggle"
+            class="menu-toggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="main-menu">
+        <svg viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round">
+            <path d="M4 6h16"/>
+            <path d="M4 12h16"/>
+            <path d="M4 18h16"/>
+        </svg>
+    </button>
+
+    <nav id="main-menu" class="main-menu" aria-label="Page navigation" hidden>
+        <a href="#today-view" data-view="today">Today</a>
+        <a href="#weekly-view" data-view="weekly">Weekly Schedule</a>
+    </nav>
+
+    <main>
+        <section id="today-view" class="page-view">
+            <h1>Today's Goals</h1>
+
+            <form id="goal-form">
+                <label for="goal">Add a goal</label>
+                <input type="text" id="goal">
+                <button type="submit" aria-label="Add goal">
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="22"
+                        height="22"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 5v14"/>
+                        <path d="M5 12h14"/>
+                    </svg>
+                </button>
+            </form>
+
+            <h2 id="goals-heading">Your goals</h2>
+
+            <ul id="goals-list"></ul>
+        </section>
+
+        <section id="weekly-view" class="page-view" hidden>
+            <h1 id="weekly-heading">Weekly Schedule</h1>
+
+            <div class="week-navigation">
+                <button type="button" id="previous-week" aria-label="Previous week">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                </button>
+                <span id="week-label"></span>
+                <button type="button" id="next-week" aria-label="Next week">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m9 18 6-6-6-6"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="weekly-task-form">
+                <div class="schedule-input-row">
+                    <label for="weekly-task">Task</label>
+                    <div class="schedule-input-controls">
+                        <input type="text" id="weekly-task" placeholder="What needs doing?" required>
+                        <button type="submit">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                                <path d="M12 5v14"/>
+                                <path d="M5 12h14"/>
+                            </svg>
+                            <span>Add task</span>
+                        </button>
+                    </div>
+                </div>
+
+                <fieldset class="weekday-picker">
+                    <legend>Choose days</legend>
+                    <div class="weekday-options">
+                        <label><input type="checkbox" name="schedule-day" value="0"> Mon</label>
+                        <label><input type="checkbox" name="schedule-day" value="1"> Tue</label>
+                        <label><input type="checkbox" name="schedule-day" value="2"> Wed</label>
+                        <label><input type="checkbox" name="schedule-day" value="3"> Thu</label>
+                        <label><input type="checkbox" name="schedule-day" value="4"> Fri</label>
+                        <label><input type="checkbox" name="schedule-day" value="5"> Sat</label>
+                        <label><input type="checkbox" name="schedule-day" value="6"> Sun</label>
+                    </div>
+                </fieldset>
+
+                <label class="repeat-option">
+                    <input type="checkbox" id="repeat-weekly">
+                    Repeat every week
+                </label>
+
+                <p id="weekly-error" role="alert"></p>
+            </form>
+
+            <div id="weekly-schedule"></div>
+        </section>
+    </main>
+
+    <!-- Light and dark mode toggle -->
+    <button id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Switch to dark mode"
+            aria-pressed="false">
+
+        <svg class="sun-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/>
+            <path d="M12 20v2"/>
+            <path d="m4.93 4.93 1.42 1.42"/>
+            <path d="m17.65 17.65 1.42 1.42"/>
+            <path d="M2 12h2"/>
+            <path d="M20 12h2"/>
+            <path d="m6.35 17.65-1.42 1.42"/>
+            <path d="m19.07 4.93-1.42 1.42"/>
+        </svg>
+
+        <svg class="moon-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20.9 13A9 9 0 0 1 11 3.1
+                9 9 0 1 0 20.9 13Z"/>
+        </svg>
+
+        <span class="toggle-thumb"></span>
+
+    </button>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
